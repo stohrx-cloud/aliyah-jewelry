@@ -137,7 +137,9 @@
   }
 
   /* ---------- hero pane + where-to-start ---------- */
-  const FAVS = ['double-layer-circle-necklace', 'spiral-hoop-earrings', 'molten-wave-bangle', 'oval-ring'].filter((id) => byId[id]);
+  // gold pieces cut out of their studio white, so they float on the navy like the shop's velvet
+  const cut = (id) => 'img/cut/' + id + '.webp';
+  const FAVS = ['double-layer-circle-necklace', 'spiral-hoop-earrings', 'molten-wave-bangle', 'twist-ring'].filter((id) => byId[id]);
   const favList = $('[data-favs]');
   favList.innerHTML = FAVS.map((id, i) => {
     const p = byId[id];
@@ -161,9 +163,8 @@
     if (id === paneCur || !paneSticky.matches) return;   // on phones the pane is not pinned, so it keeps the first piece
     paneCur = id;
     const p = byId[id];
-    paneImg.src = p.img; paneImg.alt = p.name;
+    paneImg.src = cut(id); paneImg.alt = p.name;
     paneImg.classList.remove('is-swap'); void paneImg.offsetWidth; paneImg.classList.add('is-swap');
-    paneTile.style.backgroundColor = FIELDS[i % 4];
     $('[data-pane-name]').textContent = p.name;
     $('[data-pane-fact]').textContent = money(p.price) + ' · ' + finish(p);
   }
@@ -198,14 +199,16 @@
     // silver never sits on the champagne field (multiply would tint it gold)
     const f = p.metal === 'Silver' && i % 4 === 2 ? 1 : i % 4;
     return `<article class="item${big ? ' item--big' : ''}${animate ? ' is-in' : ''}" data-f="${f}" style="--k:${animate ? i % PAGE : 0}">
-      <button class="item__open" type="button" data-open="${p.id}" aria-label="${esc(p.name)}, ${money(p.price)}. View details">
-        <div class="item__tile">
-          <img class="item__main" src="${p.img}" alt="" width="900" height="900" loading="lazy">
-          ${p.alt ? `<img class="item__worn" src="${p.alt}" alt="" width="900" height="1125" loading="lazy">` : ''}
-        </div>
-      </button>
+      <div class="item__media">
+        <button class="item__open" type="button" data-open="${p.id}" aria-label="${esc(p.name)}, ${money(p.price)}. View details">
+          <div class="item__tile">
+            <img class="item__main" src="${p.img}" alt="" width="900" height="900" loading="lazy">
+            ${p.alt ? `<img class="item__worn" src="${p.alt}" alt="" width="900" height="1125" loading="lazy">` : ''}
+          </div>
+        </button>
+        <button class="item__add" type="button" data-add="${p.id}" aria-label="${p.sizes.length ? 'Choose a size for' : 'Add to bag:'} ${esc(p.name)}">${p.sizes.length ? 'Choose size' : 'Add to bag'}</button>
+      </div>
       <div class="item__row"><h3 class="item__name">${esc(p.name)}</h3><span class="item__price">${money(p.price)}</span></div>
-      <div class="item__sub"><span class="item__meta">${p.metal} · ${singular[p.cat]}</span><button class="item__add" type="button" data-add="${p.id}">${p.sizes.length ? 'Choose size' : 'Add to bag'}</button></div>
     </article>`;
   }
   function renderGrid(fromIndex) {
@@ -217,7 +220,7 @@
     const left = list.length - Math.min(shown, list.length);
     const more = $('[data-more]');
     more.hidden = left <= 0;
-    more.textContent = 'Show ' + Math.min(left, PAGE) + ' more';
+    more.textContent = 'See more pieces';
     $('[data-count]').textContent = list.length + (list.length === 1 ? ' piece' : ' pieces');
   }
   $('[data-more]').addEventListener('click', () => { const from = shown; shown += PAGE; renderGrid(from); });
@@ -244,36 +247,33 @@
   });
 
   /* ---------- worn every day ---------- */
-  const WORN = ['lariat-silhouette-necklace', 'tear-drop-earrings', 'petit-bloom-bracelet', 'aura-lace-ring', 'chunky-link-bracelet', 'star-stud-earrings', 'pave-circle-necklace', 'duo-diamond-bracelet'].filter((id) => byId[id] && byId[id].alt);
+  const WORN = ['lariat-silhouette-necklace', 'tear-drop-earrings', 'petit-bloom-bracelet', 'aura-lace-ring', 'hammered-earrings', 'chunky-link-bracelet', 'star-stud-earrings', 'pave-circle-necklace', 'duo-diamond-bracelet', 'horseshoe-link-bracelet-gold'].filter((id) => byId[id] && byId[id].alt);
   $('[data-worn]').innerHTML = WORN.map((id, i) => {
     const p = byId[id];
     return `<button class="tag" type="button" data-open="${id}" style="--k:${i % 4}" aria-label="${esc(p.name)}, ${money(p.price)}. View details">
       <div class="tag__photo"><img src="${p.alt}" alt="${esc(p.name)}, worn" width="900" height="1125" loading="lazy"></div>
-      <div class="tag__strip">
-        <span class="r"><span class="n">${esc(p.name)}</span><span class="p">${money(p.price)}</span></span>
-        <span class="r"><span>${p.metal}</span><span>${singular[p.cat]}</span></span>
-      </div>
+      <span class="tag__cap"><span class="n">${esc(p.name)}</span><span class="p">${money(p.price)}</span></span>
     </button>`;
   }).join('');
 
   /* ---------- stack builder (the live thing) ---------- */
-  const PICKS = ['sculpt-bangle', 'slim-bar-bangle', 'molten-wave-bangle', 'thin-spike-bangle', 'starlane-bangle', 'heart-stone-bangle', 'petit-bloom-bracelet', 'oval-link-bracelet', 'touch-of-blue-bracelet', 'bar-bangle-silver', 'axis-stone-bangle-silver', 'silver-flower-bracelet'].filter((id) => byId[id]);
+  const PICKS = ['sculpt-bangle', 'slim-bar-bangle', 'molten-wave-bangle', 'thin-spike-bangle', 'starlane-bangle', 'heart-stone-bangle', 'leaf-bangle', 'thin-spark-bangle', 'petit-bloom-bracelet', 'oval-link-bracelet', 'touch-of-blue-bracelet', 'chunky-link-bracelet'].filter((id) => byId[id]);
   const MAX = 4;
   let stack = store.get('aliyah-stack', ['sculpt-bangle', 'slim-bar-bangle', 'petit-bloom-bracelet']).filter((id) => PICKS.includes(id)).slice(0, MAX);
   const picker = $('[data-picker]'), tray = $('[data-tray]');
   picker.innerHTML = PICKS.map((id) => {
     const p = byId[id];
     return `<button class="pick" type="button" data-pick="${id}" aria-pressed="false">
-      <span class="pick__tile"><img src="${p.img}" alt="" width="900" height="900" loading="lazy"><span class="pick__check" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></span>
+      <span class="pick__tile"><img src="${cut(id)}" alt="" width="800" height="800" loading="lazy"><span class="pick__check" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></span>
       <span class="pick__name">${esc(p.name)}</span>
       <span class="pick__price">${money(p.price)}</span>
     </button>`;
   }).join('');
   function layout() {
-    const n = stack.length, step = n > 3 ? 15 : 19;
+    const n = stack.length, step = n > 3 ? 16 : 20;
     $$('.tray__layer', tray).forEach((el) => {
       const i = stack.indexOf(el.dataset.id);
-      el.style.top = (18 + (i - (n - 1) / 2) * step) + '%';
+      el.style.top = (24 + (i - (n - 1) / 2) * step) + '%';
       el.style.zIndex = i + 1;
     });
   }
@@ -285,7 +285,7 @@
       const el = document.createElement('div');
       el.className = 'tray__layer' + (changed === id && !reduce ? ' is-new' : '');
       el.dataset.id = id;
-      el.innerHTML = `<img src="${byId[id].img}" alt="" width="900" height="900">`;
+      el.innerHTML = `<img src="${cut(id)}" alt="" width="800" height="800">`;
       tray.appendChild(el);
       if (el.classList.contains('is-new')) requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('is-new')));
     });
