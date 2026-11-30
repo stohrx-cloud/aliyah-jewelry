@@ -8,7 +8,7 @@
   const FREE = 50;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const singular = { Necklaces: 'Necklace', Earrings: 'Earrings', Bracelets: 'Bracelet', Bangles: 'Bangle', Rings: 'Ring' };
-  const FIELDS = ['var(--f-ivory)', 'var(--f-mist)', 'var(--f-champ)', 'var(--f-paper)'];
+  const FIELDS = ['var(--pearl)', 'var(--pearl)', 'var(--pearl)', 'var(--pearl)'];
   const finish = (p) => (p.metal === 'Gold' ? '18k gold-plated' : 'Silver-tone steel');
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
