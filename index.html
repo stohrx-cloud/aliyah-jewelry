@@ -13,12 +13,12 @@
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<a class="skip" href="#shop">Skip to the shop</a>
+<a class="skip" href="#shop">Skip to the collection</a>
 
 <header class="bar" id="top">
   <nav class="bar__nav" aria-label="Main">
     <a href="#shop">Shop</a>
-    <a href="#stack">Stack</a>
+    <a href="#categories">Categories</a>
     <a href="#visit">Visit</a>
   </nav>
   <a class="mark" href="#top" aria-label="Aliyah Jewelry, home">
@@ -31,109 +31,70 @@
       <span>Bag</span><span class="bag-btn__count" data-bag-count>0</span>
     </button>
   </div>
+  <svg class="bar__trim" aria-hidden="true">
+    <defs>
+      <pattern id="meander-s" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="scale(.9)">
+        <path d="M1 19V1h16v14H5V5h8v6H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+        <path d="M0 19h20" stroke="currentColor" stroke-width="2"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#meander-s)"/>
+  </svg>
 </header>
 
 <main>
-  <!-- Hero: text on the left, the piece on a navy field that holds still on the right -->
-  <section class="stage" aria-labelledby="hero-title">
-    <div class="stage__copy">
-      <div class="hero">
-        <h1 class="hero__title lines" id="hero-title">
-          <span class="line"><span data-line style="--i:0">Gold that</span></span>
-          <span class="line"><span data-line style="--i:1">stays gold.</span></span>
-        </h1>
-        <p class="hero__lead" data-load style="--d:420ms">Tarnish-free 18k gold-plated jewelry from $25. Wear it every day, shower included.</p>
-        <div class="hero__actions" data-load style="--d:500ms">
-          <a class="button" href="#shop">Shop the jewelry</a>
-          <a class="text-link" href="#visit">Visit the Port Credit shop</a>
-        </div>
-      </div>
-
-      <div class="favs" id="start">
-        <h2 class="favs__title head" data-reveal>Where to start</h2>
-        <p class="favs__lead" data-reveal>One of each: a necklace, earrings, a bangle and a ring.</p>
-        <div class="favs__list" data-favs></div>
+  <!-- Hero: what it is, what it costs, where to buy it -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__copy">
+      <h1 class="hero__title lines" id="hero-title">
+        <span class="line"><span data-line style="--i:0">18k gold-plated</span></span>
+        <span class="line"><span data-line style="--i:1">jewelry</span></span>
+      </h1>
+      <p class="hero__lead" data-load style="--d:380ms">Tarnish-free and water-resistant, from $25. Shop online or at our store in Port Credit.</p>
+      <div class="hero__actions" data-load style="--d:460ms">
+        <a class="button button--gold" href="#shop">Shop now</a>
+        <a class="text-link" href="#visit">Visit the store</a>
       </div>
     </div>
-
-    <div class="stage__pane-wrap">
-      <div class="pane" aria-live="polite">
-        <figure class="pane__piece" data-pane>
-          <div class="pane__tile" data-pane-tile>
-            <img data-pane-img src="img/cut/double-layer-circle-necklace.webp" alt="Double Layer Circle Necklace" width="800" height="800" fetchpriority="high">
-          </div>
-          <figcaption class="pane__cap">
-            <span class="pane__name" data-pane-name>Double Layer Circle Necklace</span>
-            <span class="pane__fact" data-pane-fact>$44.99 · 18k gold-plated</span>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
+    <figure class="hero__piece" data-load style="--d:200ms">
+      <button class="hero__open" type="button" data-open="leaf-bangle" aria-label="Leaf Bangle, $48.99. View details">
+        <img src="img/cut/leaf-bangle.webp" alt="Leaf Bangle in 18k gold-plated steel" width="800" height="800" fetchpriority="high">
+      </button>
+      <figcaption>Leaf Bangle <span>$48.99</span></figcaption>
+    </figure>
   </section>
 
-  <!-- Stacks: one run of real wrist photos -->
-  <section class="run section" id="stack" aria-labelledby="run-title">
-    <div class="run__side">
-      <h2 class="run__title head" id="run-title" data-reveal>Stack it your way</h2>
-      <a class="text-link" href="#builder" data-reveal>Build a stack</a>
-      <ul class="run__notes" role="list">
-        <li data-reveal>Gold and silver are both steel underneath, so mixing them wears the same.</li>
-        <li data-reveal>Start with one bangle, add a chain, finish with something that sparkles.</li>
-      </ul>
-    </div>
-    <div class="run__frames" data-reveal-group>
-      <figure class="frame frame--lift">
-        <img src="img/brand/stack-hand.webp" alt="Three thin gold bangles and a clover chain bracelet on a wrist" width="1320" height="1460" loading="lazy">
-        <figcaption><span>Thin bangles and a clover chain</span><span>Gold</span></figcaption>
-      </figure>
-      <figure class="frame">
-        <img src="img/brand/stack-wide.webp" alt="A wrist stacked with six gold bracelets in the shop" width="1069" height="1069" loading="lazy">
-        <figcaption><span>Six deep</span><span>Gold</span></figcaption>
-      </figure>
-      <figure class="frame">
-        <img src="img/brand/stack-silver.webp" alt="Silver and gold clover and tennis bracelets worn together" width="1071" height="1080" loading="lazy">
-        <figcaption><span>Clover and tennis</span><span>Mixed</span></figcaption>
-      </figure>
-      <figure class="frame">
-        <img src="img/p/meadow-bangle-2.webp" alt="Five gold bangles stacked on navy velvet" width="900" height="900" loading="lazy">
-        <figcaption><span>Five bangles</span><span>Gold</span></figcaption>
-      </figure>
-      <figure class="frame">
-        <img src="img/brand/stack-outdoor.webp" alt="A gold bangle stack worn outdoors in the sun" width="1423" height="1600" loading="lazy">
-        <figcaption><span>Out in the sun</span><span>Gold</span></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- The live thing: build a stack -->
-  <section class="builder section" id="builder" aria-labelledby="builder-title">
-    <div class="builder__tray-col">
-      <div class="tray" data-tray aria-hidden="true"></div>
-      <p class="tray__empty" data-tray-empty hidden>Pick a piece to start your stack.</p>
-    </div>
-    <div class="builder__panel">
-      <h2 class="head" id="builder-title" data-reveal>Build your stack</h2>
-      <p class="builder__lead" data-reveal>Pick up to four bangles and bracelets. See them together, then add the whole stack in one go.</p>
-      <div class="picker" data-picker role="group" aria-label="Pieces for your stack"></div>
-      <div class="sum" data-reveal>
-        <ul class="sum__list" data-sum-list role="list"></ul>
-        <div class="sum__total"><span>Stack total</span><strong data-sum-total>$0.00</strong></div>
-        <div class="ship" data-ship>
-          <div class="ship__track"><div class="ship__fill" data-ship-fill></div></div>
-          <p class="ship__text" data-ship-text>Add $50.00 more for free shipping</p>
-        </div>
-        <div class="sum__actions">
-          <button class="button" type="button" data-add-stack>Add stack to bag</button>
-          <button class="text-link" type="button" data-clear-stack>Start again</button>
-        </div>
-      </div>
+  <!-- Categories -->
+  <section class="cats section" id="categories" aria-labelledby="cats-title">
+    <h2 class="head" id="cats-title" data-reveal>Shop by category</h2>
+    <div class="cats__row">
+      <a class="cat" href="#shop" data-jump-cat="Necklaces" data-reveal style="--k:0">
+        <img src="img/p/lariat-silhouette-necklace-2.webp" alt="A gold lariat necklace worn with a cream top" width="900" height="1125" loading="lazy">
+        <span>Necklaces</span>
+      </a>
+      <a class="cat" href="#shop" data-jump-cat="Earrings" data-reveal style="--k:1">
+        <img src="img/p/tear-drop-earrings-2.webp" alt="Gold teardrop earrings worn" width="900" height="1125" loading="lazy">
+        <span>Earrings</span>
+      </a>
+      <a class="cat" href="#shop" data-jump-cat="Bracelets" data-reveal style="--k:2">
+        <img src="img/p/petit-bloom-bracelet-2.webp" alt="Thin gold bracelets on a wrist" width="900" height="1125" loading="lazy">
+        <span>Bracelets</span>
+      </a>
+      <a class="cat" href="#shop" data-jump-cat="Bangles" data-reveal style="--k:3">
+        <img src="img/p/slim-bar-bangle-2.webp" alt="Stacked gold bangles on a wrist" width="900" height="1125" loading="lazy">
+        <span>Bangles</span>
+      </a>
+      <a class="cat" href="#shop" data-jump-cat="Rings" data-reveal style="--k:4">
+        <img src="img/p/aura-lace-ring-2.webp" alt="A gold ring with a clear stone worn on a hand" width="900" height="1125" loading="lazy">
+        <span>Rings</span>
+      </a>
     </div>
   </section>
 
   <!-- The catalogue -->
   <section class="shop section" id="shop" aria-labelledby="shop-title">
     <div class="shop__head">
-      <h2 class="head" id="shop-title" data-reveal>Shop the jewelry</h2>
+      <h2 class="head" id="shop-title" data-reveal>The collection</h2>
       <p class="shop__count" data-count aria-live="polite"></p>
     </div>
     <div class="filters" role="toolbar" aria-label="Filter the jewelry">
@@ -158,123 +119,67 @@
     <noscript><p class="shop__noscript">Turn on JavaScript to browse and filter the jewelry.</p></noscript>
   </section>
 
-  <!-- Promises: four cards dealt into a fan -->
-  <section class="fan" id="made" aria-labelledby="fan-title">
-    <div class="fan__stage">
-      <div class="fan__head">
-        <h2 class="head" id="fan-title">Made to be worn, not saved</h2>
-        <p>Stainless steel under thick 18k gold plating, so it keeps its colour through everyday life.</p>
-      </div>
-      <div class="fan__table">
-        <article class="card" data-card style="--n:0">
-          <h3>Tarnish-free</h3>
-          <img src="img/cut/sculpt-bangle.webp" alt="" width="800" height="800" loading="lazy">
-          <p>Keeps its colour without polishing or special care.</p>
-        </article>
-        <article class="card" data-card style="--n:1">
-          <h3>Water-resistant</h3>
-          <img src="img/cut/spiral-hoop-earrings.webp" alt="" width="800" height="800" loading="lazy">
-          <p>Hand-washing and showers won't dull it. Leave it on.</p>
-        </article>
-        <article class="card" data-card style="--n:2">
-          <h3>Hypoallergenic</h3>
-          <img src="img/cut/star-stud-earrings.webp" alt="" width="800" height="800" loading="lazy">
-          <p>A steel base that's gentle on sensitive ears and wrists.</p>
-        </article>
-        <article class="card" data-card style="--n:3">
-          <h3>Free shipping over $50</h3>
-          <img src="img/cut/oval-link-bracelet.webp" alt="" width="800" height="800" loading="lazy">
-          <p>Across Canada, packed and sent within two business days.</p>
-        </article>
-      </div>
+  <!-- One picture, one line -->
+  <section class="feature" aria-labelledby="feature-title">
+    <figure class="feature__photo" data-reveal>
+      <img src="img/brand/stack-hand.webp" alt="Thin gold bangles and a clover chain bracelet worn together" width="1320" height="1460" loading="lazy">
+    </figure>
+    <div class="feature__copy">
+      <h2 class="head" id="feature-title" data-reveal>Made to stack</h2>
+      <p data-reveal>Bangles and bracelets that sit well together, from $38.</p>
+      <a class="button" href="#shop" data-jump-cat="Bangles" data-reveal>Shop bangles</a>
     </div>
   </section>
 
-  <!-- Worn: photo tiles with swing-tag strips -->
-  <section class="worn section" id="worn" aria-labelledby="worn-title">
-    <h2 class="head" id="worn-title" data-reveal>Worn every day</h2>
-    <div class="worn__grid" data-worn></div>
+  <!-- Four plain facts -->
+  <section class="facts" aria-labelledby="facts-title">
+    <h2 class="sr-only" id="facts-title">Why it lasts</h2>
+    <dl class="facts__row">
+      <div data-reveal style="--k:0"><dt>Tarnish-free</dt><dd>Keeps its colour without polishing.</dd></div>
+      <div data-reveal style="--k:1"><dt>Water-resistant</dt><dd>Fine for hand-washing and showers.</dd></div>
+      <div data-reveal style="--k:2"><dt>Hypoallergenic</dt><dd>A stainless steel base, gentle on skin.</dd></div>
+      <div data-reveal style="--k:3"><dt>Free shipping</dt><dd>Across Canada on orders over $50.</dd></div>
+    </dl>
+  </section>
+
+  <!-- Visit -->
+  <section class="visit section" id="visit" aria-labelledby="visit-title">
+    <div class="visit__copy">
+      <h2 class="head" id="visit-title" data-reveal>Visit the store</h2>
+      <address class="visit__addr" data-reveal>175 Lakeshore Rd E<br>Port Credit, Mississauga<br>ON L5G 4T9</address>
+      <div class="visit__actions" data-reveal>
+        <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Aliyah+Jewelry+175+Lakeshore+Rd+E+Mississauga" rel="noopener">Get directions</a>
+        <a class="text-link" href="mailto:info.aliyahjewelry@gmail.com">Email us</a>
+      </div>
+    </div>
+    <figure class="visit__photo" data-reveal>
+      <img src="img/brand/storefront.webp" alt="The Aliyah Jewelry storefront on Lakeshore Road: navy panels, gold lettering and lit glass cases" width="1320" height="1320" loading="lazy">
+    </figure>
   </section>
 
   <!-- Help -->
   <section class="help section" id="help" aria-labelledby="help-title">
     <div class="help__side">
-      <h2 class="head" id="help-title">Good to know</h2>
-      <p>Still wondering? Email <a class="link-plain" href="mailto:info.aliyahjewelry@gmail.com">info.aliyahjewelry@gmail.com</a></p>
+      <h2 class="head" id="help-title">Questions</h2>
+      <p>Anything else? Email <a class="link-plain" href="mailto:info.aliyahjewelry@gmail.com">info.aliyahjewelry@gmail.com</a></p>
     </div>
     <div class="help__list">
       <details name="faq" open>
-        <summary>How fast does it ship?</summary>
-        <p>Orders leave within 1–2 business days. Standard shipping in Canada takes 2–7 business days and is free over $50. Express takes 1–3 business days, priced at checkout.</p>
+        <summary>Shipping</summary>
+        <p>Orders leave within 1–2 business days. Standard shipping in Canada takes 2–7 business days and is free over $50. Express takes 1–3 business days, priced at checkout. We also ship to the US, the UK, Europe, Australia and more (7–14 business days).</p>
       </details>
       <details name="faq">
-        <summary>Can I get it wet?</summary>
-        <p>Yes. Every piece is stainless steel, water-resistant and tarnish-free, so hand-washing and showers are fine. Dry it off and it stays bright.</p>
+        <summary>Returns</summary>
+        <p>Return or exchange unworn pieces in their original packaging within 7 days of delivery. Earrings are final sale. Refunds go back to your card within 5–7 business days.</p>
       </details>
       <details name="faq">
-        <summary>Will it bother sensitive skin?</summary>
-        <p>The pieces are hypoallergenic stainless steel, a good choice for ears and wrists that react to cheaper metals.</p>
+        <summary>Water and wear</summary>
+        <p>Every piece is stainless steel with 18k gold plating: water-resistant, tarnish-free and hypoallergenic. Hand-washing and showers are fine.</p>
       </details>
       <details name="faq">
-        <summary>How do ring sizes work?</summary>
-        <p>Rings come in sizes 6 to 9, with some in 10. Not sure of yours? Visit the shop and try them on, or ask us by email before you order.</p>
+        <summary>Ring sizes</summary>
+        <p>Rings come in sizes 6 to 9, some in 10. Try them on in the store, or email us before you order.</p>
       </details>
-      <details name="faq">
-        <summary>What if it isn't right?</summary>
-        <p>Return or exchange unworn pieces in their original packaging within 7 days of delivery. Earrings are final sale for hygiene. Refunds go back to your card within 5–7 business days.</p>
-      </details>
-      <details name="faq">
-        <summary>Do you ship outside Canada?</summary>
-        <p>Yes, to the US, the UK, Europe, Australia and more. International orders arrive in 7–14 business days; duties and import fees are set by your country.</p>
-      </details>
-      <details name="faq">
-        <summary>Can I see it in person?</summary>
-        <p>Come to 175 Lakeshore Rd E in Port Credit. Everything online is in the cases, ready to try on and stack.</p>
-      </details>
-    </div>
-  </section>
-
-  <!-- Visit -->
-  <section class="visit" id="visit" aria-labelledby="visit-title">
-    <div class="strip" aria-hidden="true">
-      <div class="strip__track">
-        <img src="img/brand/bust.webp" alt="" width="1200" height="1600" loading="lazy">
-        <img src="img/brand/pillow-three.webp" alt="" width="1024" height="1024" loading="lazy">
-        <img src="img/p/fleur-de-lis-necklace-2.webp" alt="" width="900" height="1125" loading="lazy">
-        <img src="img/brand/pillow-navy.webp" alt="" width="1248" height="832" loading="lazy">
-        <img src="img/p/lux-flower-cz-bracelet-2.webp" alt="" width="900" height="900" loading="lazy">
-        <img src="img/brand/pillow-gold.webp" alt="" width="1200" height="1600" loading="lazy">
-        <img src="img/p/bloom-drop-necklace-2.webp" alt="" width="900" height="1125" loading="lazy">
-        <img src="img/p/thin-spike-bangle-2.webp" alt="" width="900" height="900" loading="lazy">
-        <img src="img/brand/bracelet-stone.webp" alt="" width="1024" height="1024" loading="lazy">
-        <img src="img/p/sculpt-bangle-2.webp" alt="" width="900" height="900" loading="lazy">
-        <!-- second pass for a seamless loop -->
-        <img src="img/brand/bust.webp" alt="" width="1200" height="1600" loading="lazy">
-        <img src="img/brand/pillow-three.webp" alt="" width="1024" height="1024" loading="lazy">
-        <img src="img/p/fleur-de-lis-necklace-2.webp" alt="" width="900" height="1125" loading="lazy">
-        <img src="img/brand/pillow-navy.webp" alt="" width="1248" height="832" loading="lazy">
-        <img src="img/p/lux-flower-cz-bracelet-2.webp" alt="" width="900" height="900" loading="lazy">
-        <img src="img/brand/pillow-gold.webp" alt="" width="1200" height="1600" loading="lazy">
-        <img src="img/p/bloom-drop-necklace-2.webp" alt="" width="900" height="1125" loading="lazy">
-        <img src="img/p/thin-spike-bangle-2.webp" alt="" width="900" height="900" loading="lazy">
-        <img src="img/brand/bracelet-stone.webp" alt="" width="1024" height="1024" loading="lazy">
-        <img src="img/p/sculpt-bangle-2.webp" alt="" width="900" height="900" loading="lazy">
-      </div>
-    </div>
-    <div class="visit__body">
-      <div class="visit__copy">
-        <h2 class="head" id="visit-title" data-reveal>Visit us in Port Credit</h2>
-        <p class="visit__lead" data-reveal>Try everything on, build your stack at the counter and wear it home.</p>
-        <address class="visit__addr" data-reveal>175 Lakeshore Rd E<br>Mississauga, ON L5G 4T9</address>
-      </div>
-      <figure class="visit__photo" data-reveal>
-        <img src="img/brand/storefront.webp" alt="The Aliyah Jewelry shopfront on Lakeshore Road: navy panels, gold lettering and lit glass cases" width="1320" height="1320" loading="lazy">
-      </figure>
-    </div>
-    <div class="cells">
-      <a class="cell" href="https://www.instagram.com/aliyahjewelry.ca/" rel="noopener">See new pieces on Instagram</a>
-      <a class="cell" href="mailto:info.aliyahjewelry@gmail.com">Email the shop</a>
-      <a class="cell cell--go" href="https://www.google.com/maps/search/?api=1&amp;query=Aliyah+Jewelry+175+Lakeshore+Rd+E+Mississauga" rel="noopener">Get directions</a>
     </div>
   </section>
 </main>

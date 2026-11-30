@@ -47,7 +47,7 @@ def cut(pid, size=820):
             ImageDraw.floodfill(cand, (x, y), 77)
             m = cand.point(lambda v: 255 if v == 77 else 0)
             st = ImageStat.Stat(V, m)
-            hole = st.count[0] > 150 and st.stddev[0] < 16 and st.mean[0] > 212
+            hole = (st.count[0] > 150 and st.stddev[0] < 16 and st.mean[0] > 212) or (st.count[0] > 1500 and st.mean[0] > 165)
             cand.paste(128 if hole else 200, (0, 0), m)
     region = cand.point(lambda v: 255 if v == 128 else 0)
     band = ImageChops.subtract(region.filter(ImageFilter.MaxFilter(5)), region)
